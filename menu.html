@@ -239,7 +239,7 @@ function tagsHTML(methods, off){
 
 /* ---------- 画出菜单 ---------- */
 function dishHTML(d, cat){
-  const priceParts = d.price.split('/').map(s => s.trim()).filter(Boolean);
+  const priceParts = d.price.split(/\s+\/\s+/).map(s => s.trim()).filter(Boolean);
   const price = priceParts.map(p => '<div>' + esc(p) + '</div>').join('');
   // 自己有炒法就用自己的；没有炒法但 F 列有写 = 用分类共用炒法，并把没有的划掉
   let methods = '';
