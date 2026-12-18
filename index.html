@@ -100,6 +100,17 @@
 
   .disclaimer{max-width:640px;margin:12px auto 0;padding:0 16px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
   .disclaimer[hidden]{display:none}
+  .totop{
+    position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:20;
+    width:56px;height:56px;border-radius:50%;border:0;
+    background:var(--red);color:#fff;font-size:22px;line-height:1;font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+    opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s;
+  }
+  .totop small{font-size:10px;margin-top:2px}
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+  header h1{cursor:pointer}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 32px;line-height:1.8}
   footer a{color:var(--red);text-decoration:none}
 </style>
@@ -124,6 +135,8 @@
 </main>
 
 <footer id="footer"></footer>
+
+<button class="totop" id="totop" aria-label="回到顶部">↑<small>顶部 Top</small></button>
 
 <script>
 /* ============ 只需要改这里 ============ */
@@ -319,7 +332,8 @@ function applyFilter(scroll){
     bar.scrollTo({ left: activeBtn.offsetLeft - bar.clientWidth / 2 + activeBtn.offsetWidth / 2, behavior: 'smooth' });
   }
   if (scroll){
-    const navTop = $('nav').offsetTop;
+    // 点了分类就回到这一类的开头，可以从第一道看起
+    const navTop = document.querySelector('header').offsetHeight;   // 吸顶标签本来的位置（就在顶栏下面）
     if (window.scrollY > navTop) window.scrollTo({ top: navTop, behavior: 'smooth' });
   }
 }
@@ -371,6 +385,16 @@ function retry(){
   $('menu').innerHTML = '<div class="status"><div class="spinner"></div>菜单加载中…<br>Loading menu… · Memuatkan menu…</div>';
   load();
 }
+
+/* ---------- 回到一开始（保留选好的分类） ---------- */
+function goStart(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('totop').addEventListener('click', goStart);
+$('shopName').addEventListener('click', goStart);
+window.addEventListener('scroll', () => {
+  $('totop').classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
 
 /* ---------- 启动 ---------- */
 renderShopInfo();
