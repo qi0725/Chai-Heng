@@ -151,7 +151,8 @@ const CONFIG = {
   DISCLAIMER: '价格仅供参考，随时可能变动，以店家为准<br>Prices are for reference only and may change without notice<br>Harga adalah sebagai rujukan dan boleh berubah tanpa notis',
   SIZES:   ['小 S：1-2人 pax', '中 M：3-5人 pax', '大 L：6人以上 6+ pax'],   // 份量说明，不要可以写 []
   ADDRESS: '1-10, Jalan Market, 93000 Kuching, Sarawak',
-  PHONE:   '014-685 2644',
+  PHONE:   ['014-685 2644', '014-697 2291'],   // 可以写好几个
+  MAP_URL: 'https://maps.app.goo.gl/ywTF6LH9jAyMG8BGA',   // 按地址打开的地图链接
 
   REFRESH_MS: 30000                   // 每 30 秒重新读取
 };
@@ -182,11 +183,13 @@ function renderShopInfo(){
 function renderFooter(){
   const parts = [];
   if (CONFIG.ADDRESS){
-    const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.ADDRESS);
-    parts.push('📍 <a href="' + map + '" target="_blank" rel="noopener">' + esc(CONFIG.ADDRESS) + '</a>');
+    const map = CONFIG.MAP_URL || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.ADDRESS));
+    parts.push('📍 <a href="' + esc(map) + '" target="_blank" rel="noopener">' + esc(CONFIG.ADDRESS) + '</a>');
   }
-  if (CONFIG.PHONE){
-    parts.push('📞 <a href="tel:' + esc(CONFIG.PHONE.replace(/[^\d+]/g,'')) + '">' + esc(CONFIG.PHONE) + '</a>');
+  const phones = [].concat(CONFIG.PHONE || []).filter(Boolean);
+  if (phones.length){
+    parts.push('📞 ' + phones.map(p =>
+      '<a href="tel:' + esc(p.replace(/[^\d+]/g,'')) + '">' + esc(p) + '</a>').join(' · '));
   }
   if (lastUpdated){
     const t = lastUpdated.toLocaleTimeString('zh', {hour:'2-digit', minute:'2-digit'});
