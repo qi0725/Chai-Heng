@@ -67,9 +67,16 @@
   .m{font-size:13px;background:var(--tag);color:#5a4a3f;padding:4px 10px;border-radius:6px}
   .m.star{background:#fff4d6;color:#8a5a00}
   .m.off{background:#eee;color:#aaa;text-decoration:line-through}
-  .cat-methods{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 4px 12px}
-  .cat-methods .m{background:#fff;border:1px solid var(--line)}
-  .cat-methods .m.off{background:#eee}
+  /* 分类共用炒法：滑到这一类时吸在分类标签下面 */
+  .cat-methods{
+    position:sticky;top:var(--nav-h,52px);z-index:5;
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    margin:0 -12px 12px;padding:8px 16px;
+    background:#fff8f6;border-bottom:2px solid var(--red);
+    box-shadow:0 3px 6px rgba(0,0,0,.06);
+  }
+  .cat-methods .m{background:#fff;border:1px solid #f0c9c4;color:var(--red-dark);font-weight:600}
+  .cat-methods .m.off{background:#eee;border-color:#ddd;color:#aaa;font-weight:400}
   .cat-label{font-size:13px;color:var(--muted)}
 
   /* 卖完 */
@@ -287,8 +294,14 @@ function render(menu){
       tagsHTML(c.methods, c.off) + '</div>' : '') +
     c.dishes.map(d => dishHTML(d, c)).join('') + '</section>').join('');
   $('nav').hidden = false;
+  setNavHeight();
   applyFilter(false);
 }
+
+function setNavHeight(){
+  document.documentElement.style.setProperty('--nav-h', $('nav').offsetHeight + 'px');
+}
+window.addEventListener('resize', setNavHeight);
 
 /* ---------- 分类标签：全部 / 只看某一类 ---------- */
 function applyFilter(scroll){
