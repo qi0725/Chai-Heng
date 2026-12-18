@@ -47,7 +47,7 @@
   main{max-width:640px;margin:0 auto;padding:4px 12px 24px}
 
   /* 分类 */
-  section{scroll-margin-top:62px}
+  section[hidden]{display:none}
   section h2{font-size:18px;color:var(--red-dark);margin:20px 4px 10px;
     display:flex;align-items:center;gap:8px}
   section h2::before{content:"";width:4px;height:18px;background:var(--red);border-radius:2px}
@@ -256,56 +256,54 @@ function dishHTML(d, cat){
   '</div>';
 }
 
+let filter = '';             // '' = 全部，否则是分类名字
+
 function render(menu){
   if (!menu.length){
     $('menu').innerHTML = '<div class="status">菜单还没有内容<br>Menu is empty · Menu kosong</div>';
     $('nav').hidden = true;
     return;
   }
-  const activeIdx = currentSectionIndex();
-  $('tabs').innerHTML = menu.map((c, i) =>
-    '<button class="tab" data-i="' + i + '">' + esc(c.name) + '</button>').join('');
-  $('menu').innerHTML = menu.map((c, i) =>
-    '<section id="cat-' + i + '"><h2>' + esc(c.name) + '</h2>' +
+  if (filter && !menu.some(c => c.name === filter)) filter = '';   // 分类被删掉就回到全部
+  $('tabs').innerHTML =
+    '<button class="tab" data-cat="">全部 All · Semua</button>' +
+    menu.map(c => '<button class="tab" data-cat="' + esc(c.name) + '">' + esc(c.name) + '</button>').join('');
+  $('menu').innerHTML = menu.map(c =>
+    '<section data-cat="' + esc(c.name) + '"><h2>' + esc(c.name) + '</h2>' +
     (c.methods.length ? '<div class="cat-methods"><span class="cat-label">炒法 Cooking style · Cara masak：</span>' +
       tagsHTML(c.methods, c.off) + '</div>' : '') +
     c.dishes.map(d => dishHTML(d, c)).join('') + '</section>').join('');
   $('nav').hidden = false;
-  setActive(Math.min(activeIdx, menu.length - 1));
+  applyFilter(false);
 }
 
-/* ---------- 分类标签：点击跳转 + 滑动时自动高亮 ---------- */
+/* ---------- 分类标签：全部 / 只看某一类 ---------- */
+function applyFilter(scroll){
+  document.querySelectorAll('main section').forEach(sec => {
+    sec.hidden = !!filter && sec.dataset.cat !== filter;
+  });
+  let activeBtn = null;
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.cat === filter;
+    t.classList.toggle('active', on);
+    if (on) activeBtn = t;
+  });
+  if (activeBtn){
+    const bar = $('tabs');
+    bar.scrollTo({ left: activeBtn.offsetLeft - bar.clientWidth / 2 + activeBtn.offsetWidth / 2, behavior: 'smooth' });
+  }
+  if (scroll){
+    const navTop = $('nav').offsetTop;
+    if (window.scrollY > navTop) window.scrollTo({ top: navTop, behavior: 'smooth' });
+  }
+}
+
 $('tabs').addEventListener('click', e => {
   const btn = e.target.closest('.tab');
   if (!btn) return;
-  const sec = $('cat-' + btn.dataset.i);
-  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  filter = btn.dataset.cat;
+  applyFilter(true);
 });
-
-function currentSectionIndex(){
-  const secs = document.querySelectorAll('main section');
-  const navH = $('nav').offsetHeight || 0;
-  let idx = 0;
-  secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= navH + 8) idx = i; });
-  return idx;
-}
-let activeTab = -1;
-function setActive(i){
-  const tabs = document.querySelectorAll('.tab');
-  if (!tabs[i]) return;
-  tabs.forEach((t, k) => t.classList.toggle('active', k === i));
-  if (i !== activeTab){
-    activeTab = i;
-    const bar = $('tabs'), t = tabs[i];
-    bar.scrollTo({ left: t.offsetLeft - bar.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
-  }
-}
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => { setActive(currentSectionIndex()); ticking = false; });
-}, { passive: true });
 
 /* ---------- 读取 Google Sheets ---------- */
 function sheetURL(){
