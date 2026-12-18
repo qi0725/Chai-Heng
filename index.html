@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c62828">
+<title>菜单 Menu</title>
+<style>
+  :root{
+    --red:#c62828; --red-dark:#a31d1d; --bg:#f4f1ee; --card:#fff;
+    --text:#222; --muted:#8a8a8a; --line:#e8e3de; --tag:#f6efe9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.4;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+
+  /* 顶栏 */
+  header{
+    background:var(--red);color:#fff;text-align:center;
+    padding:calc(18px + env(safe-area-inset-top)) 16px 16px;
+  }
+  header h1{font-size:26px;letter-spacing:2px}
+  header .en{font-size:13px;opacity:.85;letter-spacing:1px;margin-top:2px}
+  header .hours{display:inline-block;margin-top:10px;font-size:13px;
+    background:rgba(0,0,0,.18);padding:4px 12px;border-radius:999px}
+  header .note{font-size:12px;opacity:.9;margin-top:8px}
+  header .sizes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+  header .sizes span{font-size:12px;background:#fff;color:var(--red-dark);padding:3px 10px;border-radius:999px;font-weight:600}
+  header .sizes[hidden]{display:none}
+
+  /* 吸顶分类标签 */
+  nav{
+    position:sticky;top:0;z-index:10;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#555;
+    font-size:15px;padding:6px 14px;border-radius:999px;cursor:pointer;
+    font-family:inherit;white-space:nowrap;
+  }
+  .tab.active{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+
+  main{max-width:640px;margin:0 auto;padding:4px 12px 24px}
+
+  /* 分类 */
+  section[hidden]{display:none}
+  section h2{font-size:18px;color:var(--red-dark);margin:20px 4px 10px;
+    display:flex;align-items:center;gap:8px}
+  section h2::before{content:"";width:4px;height:18px;background:var(--red);border-radius:2px}
+
+  /* 菜卡片 */
+  .card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .name{font-size:17px;font-weight:600}
+  .name-en{font-size:13px;color:var(--muted);margin-top:2px}
+  .price{color:var(--red);font-weight:700;font-size:16px;text-align:right;white-space:nowrap}
+  .price div+div{margin-top:2px}
+  .methods{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .m{font-size:13px;background:var(--tag);color:#5a4a3f;padding:4px 10px;border-radius:6px}
+  .m.star{background:#fff4d6;color:#8a5a00}
+  .m.off{background:#eee;color:#aaa;text-decoration:line-through}
+  .cat-methods{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 4px 12px}
+  .cat-methods .m{background:#fff;border:1px solid var(--line)}
+  .cat-methods .m.off{background:#eee}
+  .cat-label{font-size:13px;color:var(--muted)}
+
+  /* 卖完 */
+  .card.sold{background:#ececec;box-shadow:none}
+  .card.sold .name,.card.sold .name-en{color:#9a9a9a}
+  .card.sold .price{color:#aaa;text-decoration:line-through}
+  .card.sold .m{background:#e2e2e2;color:#aaa}
+  .soldtag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;
+    background:#777;color:#fff;padding:2px 8px;border-radius:4px}
+
+  /* 状态提示 */
+  .status{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px}
+  .spinner{width:32px;height:32px;margin:0 auto 14px;border:3px solid #ddd;
+    border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .status button{margin-top:16px;background:var(--red);color:#fff;border:0;
+    font-size:15px;padding:10px 24px;border-radius:999px;font-family:inherit}
+  .banner{display:none;background:#fff3cd;color:#7a5a00;font-size:13px;
+    text-align:center;padding:8px 12px}
+  .banner.show{display:block}
+
+  .disclaimer{max-width:640px;margin:12px auto 0;padding:0 16px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+  .disclaimer[hidden]{display:none}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 32px;line-height:1.8}
+  footer a{color:var(--red);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="shopName"></h1>
+  <div class="en" id="shopNameEn"></div>
+  <div class="hours" id="hours"></div>
+  <div class="note" id="note"></div>
+  <div class="sizes" id="sizes"></div>
+</header>
+
+<nav id="nav" hidden><div class="tabs" id="tabs"></div></nav>
+<div class="banner" id="banner">网络不稳定，显示的是上次读取的菜单 · Showing last loaded menu · Menu terakhir dipaparkan</div>
+
+<div class="disclaimer" id="disclaimer"></div>
+
+<main id="menu">
+  <div class="status"><div class="spinner"></div>菜单加载中…<br>Loading menu… · Memuatkan menu…</div>
+</main>
+
+<footer id="footer"></footer>
+
+<script>
+/* ============ 只需要改这里 ============ */
+const CONFIG = {
+  SHEET_ID:   '1KWDI_dzHs6AmVv8F_IU854A1fJU0LNhtmReL0fOJm6Y',
+  SHEET_NAME: '菜单',                // 工作表（底部标签）的名字
+
+  SHOP_NAME:    'Chai Heng',
+  SHOP_NAME_EN: '',                   // 例如 Chai Heng Tze Char
+  HOURS:   '营业时间 Open · Buka：4:45pm – 9:00pm',
+  NOTE:    '星期一、二休息 · Closed Mon & Tue · Tutup Isnin & Selasa',
+  DISCLAIMER: '价格仅供参考，随时可能变动，以店家为准<br>Prices are for reference only and may change without notice<br>Harga adalah sebagai rujukan dan boleh berubah tanpa notis',
+  SIZES:   ['小 S：1-2人 pax', '中 M：3-5人 pax', '大 L：6人以上 6+ pax'],   // 份量说明，不要可以写 []
+  ADDRESS: '1-10, Jalan Market, 93000 Kuching, Sarawak',
+  PHONE:   '014-685 2644',
+
+  REFRESH_MS: 30000                   // 每 30 秒重新读取
+};
+/* ===================================== */
+
+const $ = id => document.getElementById(id);
+const CACHE_KEY = 'menu_csv_' + CONFIG.SHEET_ID + '_' + CONFIG.SHEET_NAME;
+let lastCSV = null;
+let lastUpdated = null;
+
+/* ---------- 店家信息 ---------- */
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function renderShopInfo(){
+  document.title = CONFIG.SHOP_NAME + ' 菜单 Menu';
+  $('shopName').textContent = CONFIG.SHOP_NAME;
+  $('shopNameEn').textContent = CONFIG.SHOP_NAME_EN;
+  $('hours').textContent = CONFIG.HOURS;
+  $('hours').hidden = !CONFIG.HOURS;
+  $('note').textContent = CONFIG.NOTE;
+  $('note').hidden = !CONFIG.NOTE;
+  $('sizes').innerHTML = (CONFIG.SIZES || []).map(t => '<span>' + esc(t) + '</span>').join('');
+  $('disclaimer').innerHTML = CONFIG.DISCLAIMER || '';
+  $('disclaimer').hidden = !CONFIG.DISCLAIMER;
+  $('sizes').hidden = !(CONFIG.SIZES || []).length;
+}
+function renderFooter(){
+  const parts = [];
+  if (CONFIG.ADDRESS){
+    const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.ADDRESS);
+    parts.push('📍 <a href="' + map + '" target="_blank" rel="noopener">' + esc(CONFIG.ADDRESS) + '</a>');
+  }
+  if (CONFIG.PHONE){
+    parts.push('📞 <a href="tel:' + esc(CONFIG.PHONE.replace(/[^\d+]/g,'')) + '">' + esc(CONFIG.PHONE) + '</a>');
+  }
+  if (lastUpdated){
+    const t = lastUpdated.toLocaleTimeString('zh', {hour:'2-digit', minute:'2-digit'});
+    parts.push('<span style="font-size:11px">更新于 ' + t + '</span>');
+  }
+  $('footer').innerHTML = parts.join('<br>');
+}
+
+/* ---------- CSV 解析（处理引号、逗号、换行） ---------- */
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (inQuotes){
+      if (c === '"'){
+        if (text[i+1] === '"'){ field += '"'; i++; }
+        else inQuotes = false;
+      } else field += c;
+    } else {
+      if (c === '"') inQuotes = true;
+      else if (c === ','){ row.push(field); field = ''; }
+      else if (c === '\n' || c === '\r'){
+        if (c === '\r' && text[i+1] === '\n') i++;
+        row.push(field); rows.push(row); row = []; field = '';
+      } else field += c;
+    }
+  }
+  if (field !== '' || row.length){ row.push(field); rows.push(row); }
+  return rows;
+}
+
+/* ---------- 整理数据 ---------- */
+const SPLIT = /[、,，\/]/;
+const SOLD_YES = /^(true|yes|y|1|是|卖完|✓|✔)$/i;
+
+function splitList(s){
+  return (s || '').split(SPLIT).map(x => x.trim()).filter(Boolean);
+}
+function stripMarks(s){
+  return s.replace(/[⭐🌶\uFE0F]/gu, '').trim();
+}
+
+function buildMenu(rows){
+  const cats = [];            // 保持表格顺序
+  const map = {};
+  let currentCat = '其他 Others';
+  const getCat = n => {
+    if (!map[n]){ map[n] = { name: n, methods: [], off: [], dishes: [] }; cats.push(map[n]); }
+    return map[n];
+  };
+  rows.slice(1).forEach(r => {
+    const cat   = (r[0] || '').trim();
+    const name  = (r[1] || '').trim();
+    if (cat) currentCat = cat;          // 分类留空 = 沿用上一行的分类
+    const methods = splitList(r[4]);
+    const off     = splitList(r[5]).map(stripMarks).filter(Boolean);
+    if (!name){
+      // 菜名留空、只写炒法 = 整个分类共用的炒法，显示在分类标题下面
+      if (methods.length){ const c = getCat(currentCat); c.methods = methods; c.off = off; }
+      return;
+    }
+    getCat(currentCat).dishes.push({
+      name,
+      en:      (r[2] || '').trim(),
+      ms:      (r[7] || '').trim(),
+      price:   (r[3] || '').trim(),
+      methods, off,
+      sold:    SOLD_YES.test((r[6] || '').trim())
+    });
+  });
+  return cats.filter(c => c.dishes.length);
+}
+
+function tagsHTML(methods, off){
+  return methods.map(m => {
+    const isOff = off.some(u => m.startsWith(u));
+    const cls = 'm' + (isOff ? ' off' : (m.includes('⭐') ? ' star' : ''));
+    return '<span class="' + cls + '">' + esc(m) + '</span>';
+  }).join('');
+}
+
+/* ---------- 画出菜单 ---------- */
+function dishHTML(d, cat){
+  const priceParts = d.price.split(/\s+\/\s+/).map(s => s.trim()).filter(Boolean);
+  const price = priceParts.map(p => '<div>' + esc(p) + '</div>').join('');
+  // 自己有炒法就用自己的；没有炒法但 F 列有写 = 用分类共用炒法，并把没有的划掉
+  let methods = '';
+  if (d.methods.length) methods = tagsHTML(d.methods, d.off);
+  else if (d.off.length && cat.methods.length) methods = tagsHTML(cat.methods, d.off);
+  return '<div class="card' + (d.sold ? ' sold' : '') + '">' +
+    '<div class="row"><div>' +
+      '<div class="name">' + esc(d.name) + '</div>' +
+      (d.en ? '<div class="name-en">' + esc(d.en) + '</div>' : '') +
+      (d.ms && d.ms !== d.en ? '<div class="name-en">' + esc(d.ms) + '</div>' : '') +
+      (d.sold ? '<span class="soldtag">卖完了 Sold Out · Habis</span>' : '') +
+    '</div><div class="price">' + price + '</div></div>' +
+    (methods ? '<div class="methods">' + methods + '</div>' : '') +
+  '</div>';
+}
+
+let filter = '';             // '' = 全部，否则是分类名字
+
+function render(menu){
+  if (!menu.length){
+    $('menu').innerHTML = '<div class="status">菜单还没有内容<br>Menu is empty · Menu kosong</div>';
+    $('nav').hidden = true;
+    return;
+  }
+  if (filter && !menu.some(c => c.name === filter)) filter = '';   // 分类被删掉就回到全部
+  $('tabs').innerHTML =
+    '<button class="tab" data-cat="">全部 All · Semua</button>' +
+    menu.map(c => '<button class="tab" data-cat="' + esc(c.name) + '">' + esc(c.name) + '</button>').join('');
+  $('menu').innerHTML = menu.map(c =>
+    '<section data-cat="' + esc(c.name) + '"><h2>' + esc(c.name) + '</h2>' +
+    (c.methods.length ? '<div class="cat-methods"><span class="cat-label">炒法 Cooking style · Cara masak：</span>' +
+      tagsHTML(c.methods, c.off) + '</div>' : '') +
+    c.dishes.map(d => dishHTML(d, c)).join('') + '</section>').join('');
+  $('nav').hidden = false;
+  applyFilter(false);
+}
+
+/* ---------- 分类标签：全部 / 只看某一类 ---------- */
+function applyFilter(scroll){
+  document.querySelectorAll('main section').forEach(sec => {
+    sec.hidden = !!filter && sec.dataset.cat !== filter;
+  });
+  let activeBtn = null;
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.cat === filter;
+    t.classList.toggle('active', on);
+    if (on) activeBtn = t;
+  });
+  if (activeBtn){
+    const bar = $('tabs');
+    bar.scrollTo({ left: activeBtn.offsetLeft - bar.clientWidth / 2 + activeBtn.offsetWidth / 2, behavior: 'smooth' });
+  }
+  if (scroll){
+    const navTop = $('nav').offsetTop;
+    if (window.scrollY > navTop) window.scrollTo({ top: navTop, behavior: 'smooth' });
+  }
+}
+
+$('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  filter = btn.dataset.cat;
+  applyFilter(true);
+});
+
+/* ---------- 读取 Google Sheets ---------- */
+function sheetURL(){
+  return 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.SHEET_ID) +
+    '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(CONFIG.SHEET_NAME) +
+    '&t=' + Date.now();
+}
+
+function applyCSV(csv){
+  if (csv === lastCSV) return;          // 没变化就不重画，不会跳位置
+  lastCSV = csv;
+  render(buildMenu(parseCSV(csv)));
+}
+
+async function load(){
+  try {
+    const res = await fetch(sheetURL(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const csv = await res.text();
+    if (/^\s*</.test(csv)) throw new Error('not csv');   // 没共享时会拿到登录网页
+    applyCSV(csv);
+    lastUpdated = new Date();
+    renderFooter();
+    $('banner').classList.remove('show');
+    try { localStorage.setItem(CACHE_KEY, csv); } catch (e) {}
+  } catch (err) {
+    console.warn('读取失败', err);
+    if (lastCSV !== null){
+      $('banner').classList.add('show');   // 有旧菜单就继续显示
+    } else {
+      $('menu').innerHTML =
+        '<div class="status">😥 菜单加载失败<br>Failed to load menu · Gagal memuatkan menu' +
+        '<br><small>请检查网络后再试 · Please check your connection · Sila semak sambungan internet</small>' +
+        '<br><button onclick="retry()">重新加载 Retry · Cuba lagi</button></div>';
+    }
+  }
+}
+function retry(){
+  $('menu').innerHTML = '<div class="status"><div class="spinner"></div>菜单加载中…<br>Loading menu… · Memuatkan menu…</div>';
+  load();
+}
+
+/* ---------- 启动 ---------- */
+renderShopInfo();
+renderFooter();
+try {                                     // 先显示上次的菜单，打开更快
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) applyCSV(cached);
+} catch (e) {}
+load();
+setInterval(() => { if (!document.hidden) load(); }, CONFIG.REFRESH_MS);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
