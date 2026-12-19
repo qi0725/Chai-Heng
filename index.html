@@ -3,127 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#c62828">
+<meta name="theme-color" content="#9E1B1B">
 <title>菜单 Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
+  /* 设计：旧巴刹老招牌 + 印刷菜单。红漆金字的招牌，下面是白纸细线分隔的菜单。 */
   :root{
-    --red:#c62828; --red-dark:#a31d1d; --bg:#f4f1ee; --card:#fff;
-    --text:#222; --muted:#8a8a8a; --line:#e8e3de; --tag:#f6efe9;
+    --lacquer:#9E1B1B;   /* 招牌红 */
+    --lacquer-dk:#7E1414;
+    --gilt:#E2C27A;      /* 金字 */
+    --ink:#231C18;       /* 墨色正文 */
+    --paper:#FFFDF9;     /* 纸 */
+    --rule:#E7DFD4;      /* 细线 */
+    --muted:#857A70;
+    --serif:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Roboto,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.4;
+    font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.45;
     padding-bottom:env(safe-area-inset-bottom);
   }
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--lacquer);outline-offset:2px}
 
-  /* 顶栏 */
+  /* ---------- 招牌 ---------- */
   header{
-    background:var(--red);color:#fff;text-align:center;
-    padding:calc(18px + env(safe-area-inset-top)) 16px 16px;
+    background:var(--lacquer);color:#fff;text-align:center;
+    padding:calc(14px + env(safe-area-inset-top)) 14px 14px;
   }
-  header h1{font-size:26px;letter-spacing:2px}
-  header .en{font-size:13px;opacity:.85;letter-spacing:1px;margin-top:2px}
-  header .hours{display:inline-block;margin-top:10px;font-size:13px;
-    background:rgba(0,0,0,.18);padding:4px 12px;border-radius:999px}
-  header .note{font-size:12px;opacity:.9;margin-top:8px}
-  header .sizes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
-  header .sizes span{font-size:12px;background:#fff;color:var(--red-dark);padding:3px 10px;border-radius:999px;font-weight:600}
-  header .sizes[hidden]{display:none}
+  .sign{
+    border:1px solid rgba(226,194,122,.55);outline:1px solid rgba(226,194,122,.3);outline-offset:4px;
+    padding:20px 12px 16px;margin:4px;
+  }
+  header h1{
+    font-family:var(--serif);font-weight:900;color:var(--gilt);
+    font-size:clamp(38px,11vw,52px);line-height:1.05;letter-spacing:.04em;cursor:pointer;
+  }
+  header .en{font-size:13px;color:#F6E7C4;margin-top:8px;letter-spacing:.02em}
+  header .en:empty{display:none}
+  header .hours{margin-top:14px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+  header .note{font-size:12px;color:rgba(255,255,255,.78);margin-top:3px}
 
-  /* 吸顶分类标签 */
-  nav{
-    position:sticky;top:0;z-index:10;background:#fff;
-    border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.05);
+  /* 份量说明 */
+  .sizes{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;
+    padding:10px 14px;border-bottom:1px solid var(--rule);background:#FBF6EE;
+    font-size:13px;color:var(--ink);
   }
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sizes[hidden]{display:none}
+  .sizes b{font-family:var(--serif);color:var(--lacquer);margin-right:3px}
+
+  /* ---------- 吸顶分类标签 ---------- */
+  nav{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .tabs{display:flex;overflow-x:auto;padding:0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tabs::-webkit-scrollbar{display:none}
   .tab{
-    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#555;
-    font-size:15px;padding:6px 14px;border-radius:999px;cursor:pointer;
-    font-family:inherit;white-space:nowrap;
+    flex:0 0 auto;background:none;border:0;cursor:pointer;color:var(--muted);
+    padding:10px 12px 9px;border-bottom:3px solid transparent;text-align:center;line-height:1.2;
   }
-  .tab.active{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+  .tab .zh{display:block;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink)}
+  .tab .sub{display:block;font-size:11px;margin-top:2px;white-space:nowrap}
+  .tab.active{border-bottom-color:var(--lacquer)}
+  .tab.active .zh{color:var(--lacquer);font-weight:900}
 
-  main{max-width:640px;margin:0 auto;padding:4px 12px 24px}
+  main{max-width:640px;margin:0 auto;padding:0 18px 28px}
 
-  /* 分类 */
+  /* ---------- 分类标题 ---------- */
   section[hidden]{display:none}
-  section h2{font-size:18px;color:var(--red-dark);margin:20px 4px 10px;
-    display:flex;align-items:center;gap:8px}
-  section h2::before{content:"";width:4px;height:18px;background:var(--red);border-radius:2px}
+  section h2{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    margin:30px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink);
+  }
+  section h2 .zh{font-family:var(--serif);font-weight:900;font-size:28px;line-height:1.1}
+  section h2 .sub{font-size:13px;font-weight:400;color:var(--muted)}
 
-  /* 菜卡片 */
-  .card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;
-    box-shadow:0 1px 3px rgba(0,0,0,.06)}
-  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .name{font-size:17px;font-weight:600}
-  .name-en{font-size:13px;color:var(--muted);margin-top:2px}
-  .price{color:var(--red);font-weight:700;font-size:16px;text-align:right;white-space:nowrap}
-  .price div+div{margin-top:2px}
-  .methods{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .m{font-size:13px;background:var(--tag);color:#5a4a3f;padding:4px 10px;border-radius:6px}
-  .m.star{background:#fff4d6;color:#8a5a00}
-  .m.off{background:#eee;color:#aaa;text-decoration:line-through}
   /* 分类共用炒法：滑到这一类时吸在分类标签下面 */
   .cat-methods{
-    position:sticky;top:var(--nav-h,52px);z-index:5;
+    position:sticky;top:var(--nav-h,58px);z-index:5;
     display:flex;flex-wrap:wrap;align-items:center;gap:6px;
-    margin:0 -12px 12px;padding:8px 16px;
-    background:#fff8f6;border-bottom:2px solid var(--red);
-    box-shadow:0 3px 6px rgba(0,0,0,.06);
+    margin:0 -18px;padding:9px 18px;background:#FBF6EE;border-bottom:1px solid var(--rule);
   }
-  .cat-methods .m{background:#fff;border:1px solid #f0c9c4;color:var(--red-dark);font-weight:600}
-  .cat-methods .m.off{background:#eee;border-color:#ddd;color:#aaa;font-weight:400}
-  .cat-label{font-size:13px;color:var(--muted)}
+  .cat-label{font-family:var(--serif);font-weight:600;font-size:14px;color:var(--lacquer);margin-right:4px}
 
-  /* 卖完 */
-  .card.sold{background:#ececec;box-shadow:none}
-  .card.sold .name,.card.sold .name-en{color:#9a9a9a}
-  .card.sold .price{color:#aaa;text-decoration:line-through}
-  .card.sold .m{background:#e2e2e2;color:#aaa}
-  .soldtag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;
-    background:#777;color:#fff;padding:2px 8px;border-radius:4px}
+  /* ---------- 每道菜：印刷菜单的一行 ---------- */
+  .card{position:relative;padding:15px 0 14px;border-bottom:1px solid var(--rule)}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .name{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.25}
+  .name-en{font-size:13px;color:var(--muted);margin-top:2px}
+  .price{
+    display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:3px;align-items:baseline;
+    text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px;
+  }
+  .price .lbl{font-size:12px;color:var(--muted)}
+  .price .amt{font-size:16px;font-weight:700;color:var(--lacquer)}
+  .price .amt.solo{grid-column:1 / -1}
+  .methods{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .m{font-size:12.5px;color:#4E423A;padding:3px 8px;border:1px solid #DCCFBF;border-radius:3px;background:#fff}
+  .m.star{border-color:var(--gilt);background:#FFF8E6}
+  .m.off{color:#B4ABA2;border-color:var(--rule);background:transparent;text-decoration:line-through}
 
-  /* 状态提示 */
+  /* ---------- 卖完：盖一个红印 ---------- */
+  .card.sold .name,.card.sold .name-en,.card.sold .m{color:#B4ABA2}
+  .card.sold .price .amt{color:#B4ABA2;text-decoration:line-through}
+  .card.sold .price .lbl{color:#C9C1B8}
+  .soldtag{
+    position:absolute;right:4px;top:50%;transform:translateY(-50%) rotate(-10deg);
+    border:2px solid var(--lacquer);color:var(--lacquer);background:rgba(255,253,249,.88);
+    padding:3px 8px 4px;text-align:center;line-height:1.1;border-radius:4px;pointer-events:none;
+  }
+  .soldtag b{display:block;font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:.15em}
+  .soldtag small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.02em}
+
+  /* ---------- 状态提示 ---------- */
   .status{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px}
-  .spinner{width:32px;height:32px;margin:0 auto 14px;border:3px solid #ddd;
-    border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+  .spinner{width:30px;height:30px;margin:0 auto 14px;border:3px solid var(--rule);
+    border-top-color:var(--lacquer);border-radius:50%;animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .status button{margin-top:16px;background:var(--red);color:#fff;border:0;
-    font-size:15px;padding:10px 24px;border-radius:999px;font-family:inherit}
-  .banner{display:none;background:#fff3cd;color:#7a5a00;font-size:13px;
-    text-align:center;padding:8px 12px}
+  .status button{margin-top:16px;background:var(--lacquer);color:#fff;border:0;
+    font-size:15px;padding:10px 24px;border-radius:4px}
+  .banner{display:none;background:#FFF3CD;color:#6B5200;font-size:13px;text-align:center;padding:8px 12px}
   .banner.show{display:block}
 
-  .disclaimer{max-width:640px;margin:12px auto 0;padding:0 16px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+  .disclaimer{max-width:640px;margin:16px auto 0;padding:0 18px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.6}
   .disclaimer[hidden]{display:none}
+
   .totop{
-    position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:20;
-    width:56px;height:56px;border-radius:50%;border:0;
-    background:var(--red);color:#fff;font-size:22px;line-height:1;font-family:inherit;
+    position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;
+    width:50px;height:50px;border-radius:50%;border:2px solid var(--gilt);
+    background:var(--lacquer);color:#fff;font-size:18px;line-height:1;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    box-shadow:0 4px 12px rgba(0,0,0,.25);
-    opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s;
+    box-shadow:0 3px 10px rgba(35,28,24,.25);
+    opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;
   }
-  .totop small{font-size:10px;margin-top:2px}
+  .totop small{font-size:9.5px;margin-top:1px}
   .totop.show{opacity:1;pointer-events:auto;transform:none}
-  header h1{cursor:pointer}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 32px;line-height:1.8}
-  footer a{color:var(--red);text-decoration:none}
+
+  footer{
+    max-width:640px;margin:0 auto;text-align:center;color:var(--muted);font-size:13px;
+    padding:22px 18px 40px;line-height:1.9;
+  }
+  footer .shop{font-family:var(--serif);font-weight:900;font-size:20px;color:var(--lacquer);margin-bottom:4px}
+  footer a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <h1 id="shopName"></h1>
-  <div class="en" id="shopNameEn"></div>
-  <div class="hours" id="hours"></div>
-  <div class="note" id="note"></div>
-  <div class="sizes" id="sizes"></div>
+  <div class="sign">
+    <h1 id="shopName"></h1>
+    <div class="en" id="shopNameEn"></div>
+    <div class="hours" id="hours"></div>
+    <div class="note" id="note"></div>
+  </div>
 </header>
+<div class="sizes" id="sizes"></div>
 
 <nav id="nav" hidden><div class="tabs" id="tabs"></div></nav>
 <div class="banner" id="banner">网络不稳定，显示的是上次读取的菜单 · Showing last loaded menu · Menu terakhir dipaparkan</div>
@@ -136,7 +177,7 @@
 
 <footer id="footer"></footer>
 
-<button class="totop" id="totop" aria-label="回到顶部">↑<small>顶部 Top</small></button>
+<button class="totop" id="totop" aria-label="回到顶部 Back to top">↑<small>顶部</small></button>
 
 <script>
 /* ============ 只需要改这里 ============ */
@@ -145,11 +186,11 @@ const CONFIG = {
   SHEET_NAME: '菜单',                // 工作表（底部标签）的名字
 
   SHOP_NAME:    'Chai Heng',
-  SHOP_NAME_EN: '',                   // 例如 Chai Heng Tze Char
-  HOURS:   '营业时间 Open · Buka：4:45pm – 9:00pm',
+  SHOP_NAME_EN: '煮炒 Zi Char · Jalan Market, Kuching',   // 店名下面的小字
+  HOURS:   '4:45pm – 9:00pm',
   NOTE:    '星期一、二休息 · Closed Mon & Tue · Tutup Isnin & Selasa',
   DISCLAIMER: '价格仅供参考，随时可能变动，以店家为准<br>Prices are for reference only and may change without notice<br>Harga adalah sebagai rujukan dan boleh berubah tanpa notis',
-  SIZES:   ['小 S：1-2人 pax', '中 M：3-5人 pax', '大 L：6人以上 6+ pax'],   // 份量说明，不要可以写 []
+  SIZES:   [['小 S', '1-2人 pax'], ['中 M', '3-5人 pax'], ['大 L', '6人以上 6+ pax']],   // 份量说明，不要可以写 []
   ADDRESS: '1-10, Jalan Market, 93000 Kuching, Sarawak',
   PHONE:   ['014-685 2644', '014-697 2291'],   // 可以写好几个
   MAP_URL: 'https://maps.app.goo.gl/ywTF6LH9jAyMG8BGA',   // 按地址打开的地图链接
@@ -175,13 +216,13 @@ function renderShopInfo(){
   $('hours').hidden = !CONFIG.HOURS;
   $('note').textContent = CONFIG.NOTE;
   $('note').hidden = !CONFIG.NOTE;
-  $('sizes').innerHTML = (CONFIG.SIZES || []).map(t => '<span>' + esc(t) + '</span>').join('');
+  $('sizes').innerHTML = (CONFIG.SIZES || []).map(t => '<span><b>' + esc(t[0]) + '</b>' + esc(t[1]) + '</span>').join('');
   $('disclaimer').innerHTML = CONFIG.DISCLAIMER || '';
   $('disclaimer').hidden = !CONFIG.DISCLAIMER;
   $('sizes').hidden = !(CONFIG.SIZES || []).length;
 }
 function renderFooter(){
-  const parts = [];
+  const parts = ['<div class="shop">' + esc(CONFIG.SHOP_NAME) + '</div>'];
   if (CONFIG.ADDRESS){
     const map = CONFIG.MAP_URL || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.ADDRESS));
     parts.push('📍 <a href="' + esc(map) + '" target="_blank" rel="noopener">' + esc(CONFIG.ADDRESS) + '</a>');
@@ -276,7 +317,12 @@ function tagsHTML(methods, off){
 /* ---------- 画出菜单 ---------- */
 function dishHTML(d, cat){
   const priceParts = d.price.split(/\s+\/\s+/).map(s => s.trim()).filter(Boolean);
-  const price = priceParts.map(p => '<div>' + esc(p) + '</div>').join('');
+  // 「小 S RM12」拆成 份量 + 价钱 两栏对齐
+  const price = priceParts.map(p => {
+    const m = p.match(/^(.*?)\s*(RM.*)$/i);
+    return (m && m[1]) ? '<span class="lbl">' + esc(m[1]) + '</span><span class="amt">' + esc(m[2]) + '</span>'
+                       : '<span class="amt solo">' + esc(p) + '</span>';
+  }).join('');
   // 自己有炒法就用自己的；没有炒法但 F 列有写 = 用分类共用炒法，并把没有的划掉
   let methods = '';
   if (d.methods.length) methods = tagsHTML(d.methods, d.off);
@@ -286,11 +332,14 @@ function dishHTML(d, cat){
       '<div class="name">' + esc(d.name) + '</div>' +
       (d.en ? '<div class="name-en">' + esc(d.en) + '</div>' : '') +
       (d.ms && d.ms !== d.en ? '<div class="name-en">' + esc(d.ms) + '</div>' : '') +
-      (d.sold ? '<span class="soldtag">卖完了 Sold Out · Habis</span>' : '') +
     '</div><div class="price">' + price + '</div></div>' +
+    (d.sold ? '<span class="soldtag"><b>卖完</b><small>SOLD OUT · HABIS</small></span>' : '') +
     (methods ? '<div class="methods">' + methods + '</div>' : '') +
   '</div>';
 }
+
+// 「鸡肉 Chicken · Ayam」→ ['鸡肉', 'Chicken · Ayam']
+function splitCat(n){ const i = n.indexOf(' '); return i < 0 ? [n, ''] : [n.slice(0, i), n.slice(i + 1).trim()]; }
 
 let filter = '';             // '' = 全部，否则是分类名字
 
@@ -302,11 +351,14 @@ function render(menu){
   }
   if (filter && !menu.some(c => c.name === filter)) filter = '';   // 分类被删掉就回到全部
   $('tabs').innerHTML =
-    '<button class="tab" data-cat="">全部 All · Semua</button>' +
-    menu.map(c => '<button class="tab" data-cat="' + esc(c.name) + '">' + esc(c.name) + '</button>').join('');
+    '<button class="tab" data-cat=""><span class="zh">全部</span><span class="sub">All · Semua</span></button>' +
+    menu.map(c => { const [zh, sub] = splitCat(c.name);
+      return '<button class="tab" data-cat="' + esc(c.name) + '"><span class="zh">' + esc(zh) + '</span>' +
+        (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</button>'; }).join('');
   $('menu').innerHTML = menu.map(c =>
-    '<section data-cat="' + esc(c.name) + '"><h2>' + esc(c.name) + '</h2>' +
-    (c.methods.length ? '<div class="cat-methods"><span class="cat-label">炒法 Cooking style · Cara masak：</span>' +
+    '<section data-cat="' + esc(c.name) + '"><h2>' + (([zh, sub]) =>
+      '<span class="zh">' + esc(zh) + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : ''))(splitCat(c.name)) + '</h2>' +
+    (c.methods.length ? '<div class="cat-methods"><span class="cat-label">炒法</span>' +
       tagsHTML(c.methods, c.off) + '</div>' : '') +
     c.dishes.map(d => dishHTML(d, c)).join('') + '</section>').join('');
   $('nav').hidden = false;
