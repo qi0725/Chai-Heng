@@ -68,6 +68,13 @@
     font-family:var(--serif);font-weight:900;color:var(--lacquer);
     font-size:clamp(40px,12vw,56px);line-height:1;letter-spacing:.02em;cursor:pointer;
   }
+  /* 店名下面的「菜单 Menu」：两边细线 */
+  .menu-title{
+    display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;
+    font-family:var(--serif);font-weight:900;font-size:20px;color:var(--ink);letter-spacing:.12em;
+  }
+  .menu-title::before,.menu-title::after{content:"";width:34px;height:1.5px;background:var(--lacquer)}
+  .menu-title .dot{width:4px;height:4px;border-radius:50%;background:var(--lacquer)}
   header .en{font-size:13px;color:var(--muted);margin-top:10px}
   header .en:empty{display:none}
   .open{
@@ -273,6 +280,7 @@
     <button data-lang="en" aria-pressed="true">EN</button><button data-lang="ms" aria-pressed="false">BM</button>
   </div>
   <h1 id="shopName"></h1>
+  <div class="menu-title"><span>菜单</span><span class="dot"></span><span>Menu</span></div>
   <div class="en" id="shopNameEn"></div>
   <div class="open">
     <div class="hours" id="hours"></div>
