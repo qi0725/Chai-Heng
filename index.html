@@ -8,7 +8,73 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>菜单 Menu</title>
+<title>Chai Heng 煮炒菜单 Menu · Jalan Market, Kuching</title>
+<meta name="google-site-verification" content="BsLkl0vF5_GBGCCFxng0v_coBBfk3kR-lmRTYIOsaL8" />
+<meta name="description" content="Chai Heng 古晋 Jalan Market 露天煮炒档菜单：奶油鸡、咸鱼猪肉、五香、Midin、树仔菜、海鲜和鱼。Zi char menu in Kuching, Sarawak – prices, cooking styles and opening hours. Menu zi char di Kuching.">
+<meta name="keywords" content="Chai Heng, Chai Heng Kuching, Jalan Market, 煮炒, zi char, tze char, Kuching food, Kuching menu, 古晋, 菜单, menu, midin, Sarawak">
+<link rel="canonical" href="https://qi0725.github.io/Chai-Heng/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Chai Heng 煮炒菜单 Menu · Jalan Market, Kuching">
+<meta property="og:description" content="Chai Heng 古晋 Jalan Market 露天煮炒档菜单：奶油鸡、咸鱼猪肉、五香、Midin、树仔菜、海鲜和鱼。Zi char menu in Kuching, Sarawak – prices, cooking styles and opening hours. Menu zi char di Kuching.">
+<meta property="og:url" content="https://qi0725.github.io/Chai-Heng/">
+<meta property="og:image" content="https://qi0725.github.io/Chai-Heng/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_MY">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Restaurant",
+ "name": "Chai Heng",
+ "alternateName": "Chai Heng Zi Char",
+ "url": "https://qi0725.github.io/Chai-Heng/",
+ "hasMenu": "https://qi0725.github.io/Chai-Heng/",
+ "image": "https://qi0725.github.io/Chai-Heng/og-image.png",
+ "telephone": [
+  "+60146852644",
+  "+60146972291"
+ ],
+ "servesCuisine": [
+  "Chinese",
+  "Zi Char",
+  "Seafood",
+  "Malaysian Chinese"
+ ],
+ "priceRange": "RM",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "1-10, Jalan Market",
+  "addressLocality": "Kuching",
+  "addressRegion": "Sarawak",
+  "postalCode": "93000",
+  "addressCountry": "MY"
+ },
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 1.5596901,
+  "longitude": 110.3424118
+ },
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ],
+   "opens": "16:45",
+   "closes": "21:00"
+  }
+ ],
+ "sameAs": [
+  "https://maps.app.goo.gl/ywTF6LH9jAyMG8BGA"
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -295,6 +361,8 @@
 
 <div class="disclaimer" id="disclaimer"></div>
 
+<noscript><p style="text-align:center;padding:20px">Chai Heng 煮炒菜单 · Zi char menu at Jalan Market, Kuching. 请打开 JavaScript 查看菜单 / Please enable JavaScript to view the menu.</p></noscript>
+
 <main id="menu">
   <div class="status"><div class="spinner"></div>菜单加载中…<br>Loading menu… · Memuatkan menu…</div>
 </main>
@@ -336,7 +404,6 @@ function esc(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function renderShopInfo(){
-  document.title = CONFIG.SHOP_NAME + ' ' + ({zh:'菜单', en:'Menu', ms:'Menu'})[lang];
   $('shopName').textContent = CONFIG.SHOP_NAME;
   $('shopNameEn').textContent = CONFIG.SHOP_NAME_EN;
   $('hours').textContent = CONFIG.HOURS;
